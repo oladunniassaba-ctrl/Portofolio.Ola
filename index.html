@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Ola · Identité visuelle, vidéo et applications sur mesure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Portfolio : identité visuelle, vidéos motion et applications sur mesure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&display=swap">
+  <style>
+    :root {
+      --bg: #fbf6f0;
+      --ink: #21151f;
+      --mute: #6a5d66;
+      --card: #fff;
+      --line: #eadfd8;
+      --acc: #6a43b8;
+      --warm: #d4621a;
+      --on: #fff;
+      --hd: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+      --tx: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #150f14;
+        --ink: #f6ece6;
+        --mute: #b3a4ab;
+        --card: #201720;
+        --line: #33262f;
+        --acc: #b49cf0;
+        --warm: #f39a55;
+        --on: #150f14;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #150f14;
+      --ink: #f6ece6;
+      --mute: #b3a4ab;
+      --card: #201720;
+      --line: #33262f;
+      --acc: #b49cf0;
+      --warm: #f39a55;
+      --on: #150f14;
+      color-scheme: dark;
+    }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--tx); }
+    main { max-width: 900px; margin: 0 auto; padding: 0 20px 72px; }
+    h1, h2 { font-family: var(--hd); letter-spacing: -.025em; line-height: 1.08; }
+    h1 { font-size: clamp(34px, 8.5vw, 64px); margin: 52px 0 16px; font-weight: 800; }
+    h2 { font-size: clamp(26px, 5.5vw, 36px); margin: 0 0 8px; font-weight: 700; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 19px; color: var(--mute); max-width: 640px; }
+    .tag { display: inline-block; font: 700 12px var(--tx); letter-spacing: .09em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
+    .btn { display: inline-block; background: var(--warm); color: var(--on); padding: 14px 24px; border-radius: 999px; font: 700 16px var(--tx); text-decoration: none; margin-top: 8px; }
+    section { margin-top: 72px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-top: 16px; }
+    .grid { display: grid; gap: 20px; align-items: start; }
+    @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    video, img { width: 100%; height: auto; max-width: 100%; border-radius: 12px; background: #000; display: block; }
+    .v9 { max-width: 340px; margin: 0 auto; }
+    .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    @media (min-width: 720px) { .collage { grid-template-columns: repeat(4, 1fr); } }
+    .collage img { border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); transition: transform .2s; }
+    .collage img:nth-child(odd) { transform: rotate(-2.2deg); }
+    .collage img:nth-child(even) { transform: rotate(1.8deg) translateY(10px); }
+    .gal { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    @media (min-width: 680px) { .gal { grid-template-columns: 1fr 1fr; } }
+    .win { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, .08); transition: transform .2s ease, box-shadow .2s ease; }
+    .win:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .14); }
+    .win-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--bg); }
+    .win-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; }
+    .win-bar i:nth-child(1) { background: #e57373; }
+    .win-bar i:nth-child(2) { background: #ffb74d; }
+    .win-bar i:nth-child(3) { background: #81c784; }
+    .win-bar span { font-size: 12px; color: var(--mute); margin-left: 6px; font-weight: 500; }
+    .win img { border-radius: 0; background: transparent; }
+    img.z { cursor: zoom-in; }
+    #lb { position: fixed; inset: 0; background: rgba(0, 0, 0, .88); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9; overflow: auto; }
+    #lb img { max-height: 100%; width: auto; max-width: 100%; cursor: zoom-out; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 5px 0; }
+    .note { font-size: 14px; color: var(--mute); }
+    .hint { font-size: 14px; color: var(--mute); margin-top: 8px; }
+    .chips span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; margin: 0 6px 6px 0; color: var(--mute); }
+    .price { font: 800 32px var(--hd); color: var(--acc); }
+    .pk { border-color: var(--warm); border-width: 2px; }
+    .sm { font-size: 14px; color: var(--mute); }
+    footer { margin-top: 72px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Identité visuelle, vidéos motion et applications sur mesure.</h1>
+    <p class="lead">Je suis Ola. Je conçois seul l’identité d’une marque, la vidéo qui la présente et l’outil qui sert votre activité, du logo à l’application.</p>
+    <a class="btn" href="https://wa.me/33646204995?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
+
+    <section>
+      <span class="tag">Vidéo motion · Identité · Menu digital</span>
+      <h2>C’est Dami Délice</h2>
+      <p class="lead">Projet concept : un restaurant imaginé pour montrer ce que je livre à un vrai commerce, du logo à la vidéo de présentation.</p>
+      <div class="collage">
+        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_10.jpg" alt="Menu digital Dami Délice, rubrique Plats">
+        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_27.jpg" alt="Menu digital, rubrique Boissons">
+        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_31.jpg" alt="Menu digital, rubrique Desserts">
+        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_41.jpg" alt="Écran final avec le logo et le slogan">
+      </div>
+      <div class="card grid two">
+        <div>
+          <p>Une vidéo verticale de 42 secondes, pensée pour Reels, WhatsApp et les réseaux : logo, identité, menu digital et animation des plats.</p>
+          <p class="note">Projet concept, restaurant simulé. Appuyez sur lecture pour un extrait de 16 secondes, avec le son.</p>
+        </div>
+        <video class="v9" controls preload="none" playsinline poster="media/dami_10.jpg">
+          <source src="media/dami_clip.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section>
+      <span class="tag">Application · Vidéo produit</span>
+      <h2>SetO</h2>
+      <p class="lead">Une phrase, un rendez-vous. L’agenda des télévendeurs et SDR qui évite la double saisie entre appels, CRM et calendrier.</p>
+      <div class="card grid two">
+        <video class="v9" controls preload="none" playsinline poster="media/seto_p.jpg">
+          <source src="media/seto.mp4" type="video/mp4">
+        </video>
+        <div>
+          <p>J’ai conçu l’application, son identité visuelle et sa vidéo de présentation.</p>
+          <ul>
+            <li>Rendez-vous créé à partir d’une phrase en français</li>
+            <li>Google Agenda et Microsoft 365, liens Teams ou Meet</li>
+            <li>Brief d’appel par IA, plusieurs clients, détection de conflits</li>
+            <li>Pensée pour la confidentialité : export et suppression des données</li>
+          </ul>
+          <p class="hint">Vidéo d’une minute, chargée seulement quand vous appuyez sur lecture.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="tag">Application · Identité visuelle</span>
+      <h2>Ojou</h2>
+      <p class="lead">Capture d’écran, annotation et enregistrement vidéo, directement dans le navigateur.</p>
+      <div class="gal">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>Capture haute précision</span></div>
+          <img class="z" loading="lazy" src="media/01-capture-photo-sombre.png" alt="Interface Ojou : capture d'écran haute précision en mode sombre">
+        </div>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>Éditeur &amp; floutage</span></div>
+          <img class="z" loading="lazy" src="media/02-editeur-photo-annotations.png" alt="Éditeur Ojou : flou des données sensibles, flèches et annotations">
+        </div>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>Enregistrement &amp; bulle caméra</span></div>
+          <img class="z" loading="lazy" src="media/03-studio-video-loom.png" alt="Enregistrement vidéo Ojou avec bulle webcam">
+        </div>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>Mode clair</span></div>
+          <img class="z" loading="lazy" src="media/06-mode-clair.png" alt="Interface Ojou en mode clair">
+        </div>
+      </div>
+      <div class="card">
+        <div class="chips">
+          <span>Flou des données sensibles</span>
+          <span>Flèches, texte, surlignage</span>
+          <span>Bulle webcam</span>
+          <span>Découpe vidéo</span>
+          <span>Mode clair et sombre</span>
+          <span>Traitement 100 % local</span>
+        </div>
+        <video controls preload="none" playsinline poster="media/03-studio-video-loom.png" style="margin-top:8px">
+          <source src="media/ojou.mp4" type="video/mp4">
+        </video>
+        <p class="hint">Démo de 25 secondes, chargée seulement au toucher (cliquez sur une capture pour l’agrandir en plein écran).</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="tag">Mes offres</span>
+      <h2>Vidéo + visuel publicitaire</h2>
+      <p class="lead">Un ensemble cohérent : la vidéo et le visuel reprennent le même logo, les mêmes photos et les mêmes couleurs.</p>
+      <div class="grid two">
+        <div class="card pk">
+          <p>Pack Essentiel</p>
+          <div class="price">23 000 F</div>
+          <p>Vidéo motion verticale + visuel en 4:5 et en 9:16, à partir de 4 à 5 photos que vous fournissez en bonne résolution.</p>
+        </div>
+        <div class="card pk">
+          <p>Pack Clé en main</p>
+          <div class="price">28 000 F</div>
+          <p>Même pack, et je m’occupe aussi des photos de vos plats ou de vos articles.</p>
+        </div>
+      </div>
+      <p class="sm" style="margin-top:12px">Vidéo seule : 20 000 F (Essentiel) ou dès 25 000 F (Clé en main). 1 retouche incluse : texte, prix ou plats. Le prix varie selon le contenu et la durée. Identité visuelle et applications sur mesure : sur devis.</p>
+    </section>
+
+    <footer>
+      <h2>Un projet en tête ?</h2>
+      <p class="lead" style="margin:0 auto 12px">Écrivez-moi, je réponds avec une proposition adaptée.</p>
+      <a class="btn" href="https://wa.me/33646204995?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
+    </footer>
+  </main>
+  <div id="lb"></div>
+  <script>
+    (function () {
+      var lb = document.getElementById("lb");
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t.classList && t.classList.contains("z")) {
+          lb.innerHTML = "";
+          var i = document.createElement("img");
+          i.src = t.currentSrc || t.src;
+          i.alt = t.alt;
+          lb.appendChild(i);
+          lb.style.display = "flex";
+        } else if (lb.contains(t) || t === lb) {
+          lb.style.display = "none";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
