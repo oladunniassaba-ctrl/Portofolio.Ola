@@ -59,6 +59,7 @@
     .lead { font-size: 19px; color: var(--mute); max-width: 640px; }
     .tag { display: inline-block; font: 700 12px var(--tx); letter-spacing: .09em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
     .btn { display: inline-block; background: var(--warm); color: var(--on); padding: 14px 24px; border-radius: 999px; font: 700 16px var(--tx); text-decoration: none; margin-top: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
     section { margin-top: 72px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-top: 16px; }
     .grid { display: grid; gap: 20px; align-items: start; }
@@ -81,6 +82,8 @@
     .win-bar i:nth-child(3) { background: #81c784; }
     .win-bar span { font-size: 12px; color: var(--mute); margin-left: 6px; font-weight: 500; }
     .win img { border-radius: 0; background: transparent; }
+    .app-frame { width: 100%; height: 580px; border: 0; display: block; background: #fff; }
+    @media (min-width: 720px) { .app-frame { height: 660px; } }
     img.z { cursor: zoom-in; }
     #lb { position: fixed; inset: 0; background: rgba(0, 0, 0, .88); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9; overflow: auto; }
     #lb img { max-height: 100%; width: auto; max-width: 100%; cursor: zoom-out; }
@@ -102,9 +105,9 @@
     <a class="btn" href="https://wa.me/33646204995?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
 
     <section>
-      <span class="tag">Vidéo motion · Identité · Menu digital</span>
+      <span class="tag">Vidéo motion · Identité · Vitrine WhatsApp</span>
       <h2>C’est Dami Délice</h2>
-      <p class="lead">Projet concept : un restaurant imaginé pour montrer ce que je livre à un vrai commerce, du logo à la vidéo de présentation.</p>
+      <p class="lead">Projet concept : un restaurant imaginé pour montrer ce que je livre à un vrai commerce, du logo à la vidéo de présentation jusqu’à la vitrine de commande.</p>
       <div class="collage">
         <img class="z" loading="lazy" width="720" height="1280" src="media/dami_10.jpg" alt="Menu digital Dami Délice, rubrique Plats">
         <img class="z" loading="lazy" width="720" height="1280" src="media/dami_27.jpg" alt="Menu digital, rubrique Boissons">
@@ -119,6 +122,17 @@
         <video class="v9" controls preload="none" playsinline poster="media/dami_10.jpg">
           <source src="media/dami_clip.mp4" type="video/mp4">
         </video>
+      </div>
+      <div class="card">
+        <p><strong>La vitrine interactive prête à l’emploi :</strong> en complément de la vidéo, voici l’application web livrée au commerçant pour prendre les commandes en un clic sur WhatsApp, partageable partout et installable sur téléphone.</p>
+        <div class="win" style="margin-top: 14px;">
+          <div class="win-bar"><i></i><i></i><i></i><span>dami-delice.vercel.app — Aperçu en direct</span></div>
+          <iframe class="app-frame" src="https://dami-delice.vercel.app" title="Vitrine interactive C’est Dami Délice" loading="lazy"></iframe>
+        </div>
+        <div class="btn-row">
+          <a class="btn" style="margin-top: 0;" href="https://dami-delice.vercel.app" target="_blank" rel="noopener noreferrer">Ouvrir la vitrine en plein écran</a>
+          <span class="note" style="margin: 0;">Testez directement le menu ci-dessus ou ouvrez la page complète.</span>
+        </div>
       </div>
     </section>
 
