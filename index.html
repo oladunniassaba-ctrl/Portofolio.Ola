@@ -57,13 +57,21 @@
     h2 { font-size: clamp(26px, 5.5vw, 36px); margin: 0 0 8px; font-weight: 700; }
     p { margin: 0 0 12px; }
     .lead { font-size: 19px; color: var(--mute); max-width: 640px; }
+    .loc { font-size: 15px; font-weight: 600; color: var(--mute); margin: 0 0 14px; }
     .tag { display: inline-block; font: 700 12px var(--tx); letter-spacing: .09em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
     .btn { display: inline-block; background: var(--warm); color: var(--on); padding: 14px 24px; border-radius: 999px; font: 700 16px var(--tx); text-decoration: none; margin-top: 8px; }
     .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 16px; }
+    .group { margin-top: 72px; }
+    .group-title { font: 700 13px var(--tx); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 0 0 36px; }
     section { margin-top: 72px; }
+    .group > section:first-of-type { margin-top: 0; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-top: 16px; }
     .grid { display: grid; gap: 20px; align-items: start; }
-    @media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+    .grid .card { margin-top: 0; }
+    @media (min-width: 720px) {
+      .grid.two { grid-template-columns: 1fr 1fr; }
+      .grid.three { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+    }
     video, img { width: 100%; height: auto; max-width: 100%; border-radius: 12px; background: #000; display: block; }
     .v9 { max-width: 340px; margin: 0 auto; }
     .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
@@ -92,7 +100,7 @@
     .note { font-size: 14px; color: var(--mute); }
     .hint { font-size: 14px; color: var(--mute); margin-top: 8px; }
     .chips span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; margin: 0 6px 6px 0; color: var(--mute); }
-    .price { font: 800 32px var(--hd); color: var(--acc); }
+    .price { font: 800 30px/1.15 var(--hd); color: var(--acc); margin: 4px 0 12px; }
     .pk { border-color: var(--warm); border-width: 2px; }
     .sm { font-size: 14px; color: var(--mute); }
     footer { margin-top: 72px; text-align: center; }
@@ -102,122 +110,139 @@
   <main>
     <h1>Identité visuelle, vidéos motion et applications sur mesure.</h1>
     <p class="lead">Je suis Ola. Je conçois seul l’identité d’une marque, la vidéo qui la présente et l’outil qui sert votre activité, du logo à l’application.</p>
-    <a class="btn" href="https://wa.me/33646204995?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
+    <p class="loc">Basé à Cotonou, Bénin</p>
+    <a class="btn" href="https://wa.me/2290195760010?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
 
-    <section>
-      <span class="tag">Vidéo motion · Identité · Vitrine WhatsApp</span>
-      <h2>C’est Dami Délice</h2>
-      <p class="lead">Projet concept : un restaurant imaginé pour montrer ce que je livre à un vrai commerce, du logo à la vidéo de présentation jusqu’à la vitrine de commande.</p>
-      <div class="collage">
-        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_10.jpg" alt="Menu digital Dami Délice, rubrique Plats">
-        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_27.jpg" alt="Menu digital, rubrique Boissons">
-        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_31.jpg" alt="Menu digital, rubrique Desserts">
-        <img class="z" loading="lazy" width="720" height="1280" src="media/dami_41.jpg" alt="Écran final avec le logo et le slogan">
-      </div>
-      <div class="card grid two">
-        <div>
-          <p>Une vidéo verticale de 42 secondes, pensée pour Reels, WhatsApp et les réseaux : logo, identité, menu digital et animation des plats.</p>
-          <p class="note">Projet concept, restaurant simulé. Appuyez sur lecture pour un extrait de 16 secondes, avec le son.</p>
-        </div>
-        <video class="v9" controls preload="none" playsinline poster="media/dami_10.jpg">
-          <source src="media/dami_clip.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="card">
-        <p><strong>La vitrine interactive prête à l’emploi :</strong> en complément de la vidéo, voici l’application web livrée au commerçant pour prendre les commandes en un clic sur WhatsApp, partageable partout et installable sur téléphone.</p>
-        <div class="win" style="margin-top: 14px;">
-          <div class="win-bar"><i></i><i></i><i></i><span>dami-delice.vercel.app — Aperçu en direct</span></div>
-          <iframe class="app-frame" src="https://dami-delice.vercel.app" title="Vitrine interactive C’est Dami Délice" loading="lazy"></iframe>
-        </div>
-        <div class="btn-row">
-          <a class="btn" style="margin-top: 0;" href="https://dami-delice.vercel.app" target="_blank" rel="noopener noreferrer">Ouvrir la vitrine en plein écran</a>
-          <span class="note" style="margin: 0;">Testez directement le menu ci-dessus ou ouvrez la page complète.</span>
-        </div>
-      </div>
-    </section>
+    <div class="group">
+      <h2 class="group-title">Pour les commerces et restaurants</h2>
 
-    <section>
-      <span class="tag">Application · Vidéo produit</span>
-      <h2>SetO</h2>
-      <p class="lead">Une phrase, un rendez-vous. L’agenda des télévendeurs et SDR qui évite la double saisie entre appels, CRM et calendrier.</p>
-      <div class="card grid two">
-        <video class="v9" controls preload="none" playsinline poster="media/seto_p.jpg">
-          <source src="media/seto.mp4" type="video/mp4">
-        </video>
-        <div>
-          <p>J’ai conçu l’application, son identité visuelle et sa vidéo de présentation.</p>
-          <ul>
-            <li>Rendez-vous créé à partir d’une phrase en français</li>
-            <li>Google Agenda et Microsoft 365, liens Teams ou Meet</li>
-            <li>Brief d’appel par IA, plusieurs clients, détection de conflits</li>
-            <li>Pensée pour la confidentialité : export et suppression des données</li>
-          </ul>
-          <p class="hint">Vidéo d’une minute, chargée seulement quand vous appuyez sur lecture.</p>
+      <section>
+        <span class="tag">Vidéo motion · Identité · Vitrine WhatsApp</span>
+        <h2>C’est Dami Délice</h2>
+        <p class="lead">Projet concept : un restaurant imaginé pour montrer ce que je livre à un vrai commerce, du logo à la vidéo de présentation jusqu’à la vitrine de commande.</p>
+        <div class="collage">
+          <img class="z" loading="lazy" width="720" height="1280" src="media/dami_10.jpg" alt="Menu digital Dami Délice, rubrique Plats">
+          <img class="z" loading="lazy" width="720" height="1280" src="media/dami_27.jpg" alt="Menu digital, rubrique Boissons">
+          <img class="z" loading="lazy" width="720" height="1280" src="media/dami_31.jpg" alt="Menu digital, rubrique Desserts">
+          <img class="z" loading="lazy" width="720" height="1280" src="media/dami_41.jpg" alt="Écran final avec le logo et le slogan">
         </div>
-      </div>
-    </section>
+        <div class="card grid two">
+          <div>
+            <p>Une vidéo verticale de 42 secondes, pensée pour Reels, WhatsApp et les réseaux : logo, identité, menu digital et animation des plats.</p>
+            <p class="note">Projet concept, restaurant simulé. Appuyez sur lecture pour un extrait de 16 secondes, avec le son.</p>
+          </div>
+          <video class="v9" controls preload="none" playsinline poster="media/dami_10.jpg">
+            <source src="media/dami_clip.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="card">
+          <p><strong>La vitrine interactive prête à l’emploi :</strong> en complément de la vidéo, voici l’application web livrée au commerçant pour prendre les commandes en un clic sur WhatsApp, partageable partout et installable sur téléphone.</p>
+          <div class="win" style="margin-top: 14px;">
+            <div class="win-bar"><i></i><i></i><i></i><span>dami-delice.vercel.app — Aperçu en direct</span></div>
+            <iframe class="app-frame" src="https://dami-delice.vercel.app" title="Vitrine interactive C’est Dami Délice" loading="lazy"></iframe>
+          </div>
+          <div class="btn-row">
+            <a class="btn" style="margin-top: 0;" href="https://dami-delice.vercel.app" target="_blank" rel="noopener noreferrer">Ouvrir la vitrine en plein écran</a>
+            <span class="note" style="margin: 0;">Testez directement le menu ci-dessus ou ouvrez la page complète.</span>
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <span class="tag">Application · Identité visuelle</span>
-      <h2>Ojou</h2>
-      <p class="lead">Capture d’écran, annotation et enregistrement vidéo, directement dans le navigateur.</p>
-      <div class="gal">
-        <div class="win">
-          <div class="win-bar"><i></i><i></i><i></i><span>Capture haute précision</span></div>
-          <img class="z" loading="lazy" src="media/01-capture-photo-sombre.png" alt="Interface Ojou : capture d'écran haute précision en mode sombre">
+      <section>
+        <span class="tag">Mes offres</span>
+        <h2>Vidéo, visuel publicitaire &amp; vitrine WhatsApp</h2>
+        <p class="lead">Un ensemble cohérent : la vidéo, le visuel et la vitrine de commande reprennent le même logo, les mêmes photos et les mêmes couleurs.</p>
+        <div class="grid three" style="margin-top: 16px;">
+          <div class="card pk">
+            <p><strong>Pack Essentiel</strong></p>
+            <div class="price">23 000 F</div>
+            <p>Vidéo motion verticale + visuel en 4:5 et en 9:16, à partir de 4 à 5 photos que vous fournissez en bonne résolution.</p>
+          </div>
+          <div class="card pk">
+            <p><strong>Pack Clé en main</strong></p>
+            <div class="price">28 000 F</div>
+            <p>Même pack, et je m’occupe aussi des photos de vos plats ou de vos articles.</p>
+          </div>
+          <div class="card pk">
+            <p><strong>Vitrine WhatsApp</strong></p>
+            <div class="price">À partir de 15 000 F</div>
+            <p>Une page de commande pour votre restaurant ou votre commerce. Vos clients choisissent leurs plats, entrent leur nom et leur quartier, et la commande arrive sur votre WhatsApp, déjà rédigée.</p>
+            <p>Inclus : votre menu avec photos et prix, vos couleurs et votre logo, un lien à partager partout (WhatsApp, Facebook, Instagram), 1 retouche. Paiement à la livraison, sans commission.</p>
+            <p class="note">Mise à jour du menu ou des prix : 2 000 F.</p>
+            <p class="note" style="margin-bottom: 0;"><strong>Offre de lancement :</strong> vitrine offerte aux 3 premiers commerces, en échange d’un avis.</p>
+          </div>
         </div>
-        <div class="win">
-          <div class="win-bar"><i></i><i></i><i></i><span>Éditeur &amp; floutage</span></div>
-          <img class="z" loading="lazy" src="media/02-editeur-photo-annotations.png" alt="Éditeur Ojou : flou des données sensibles, flèches et annotations">
-        </div>
-        <div class="win">
-          <div class="win-bar"><i></i><i></i><i></i><span>Enregistrement &amp; bulle caméra</span></div>
-          <img class="z" loading="lazy" src="media/03-studio-video-loom.png" alt="Enregistrement vidéo Ojou avec bulle webcam">
-        </div>
-        <div class="win">
-          <div class="win-bar"><i></i><i></i><i></i><span>Mode clair</span></div>
-          <img class="z" loading="lazy" src="media/06-mode-clair.png" alt="Interface Ojou en mode clair">
-        </div>
-      </div>
-      <div class="card">
-        <div class="chips">
-          <span>Flou des données sensibles</span>
-          <span>Flèches, texte, surlignage</span>
-          <span>Bulle webcam</span>
-          <span>Découpe vidéo</span>
-          <span>Mode clair et sombre</span>
-          <span>Traitement 100 % local</span>
-        </div>
-        <video controls preload="none" playsinline poster="media/03-studio-video-loom.png" style="margin-top:8px">
-          <source src="media/ojou.mp4" type="video/mp4">
-        </video>
-        <p class="hint">Démo de 25 secondes, chargée seulement au toucher (cliquez sur une capture pour l’agrandir en plein écran).</p>
-      </div>
-    </section>
+        <p class="sm" style="margin-top:12px">Vidéo seule : 20 000 F (Essentiel) ou dès 25 000 F (Clé en main). 1 retouche incluse : texte, prix ou plats. Le prix varie selon le contenu et la durée. Identité visuelle et applications sur mesure : sur devis.</p>
+      </section>
+    </div>
 
-    <section>
-      <span class="tag">Mes offres</span>
-      <h2>Vidéo + visuel publicitaire</h2>
-      <p class="lead">Un ensemble cohérent : la vidéo et le visuel reprennent le même logo, les mêmes photos et les mêmes couleurs.</p>
-      <div class="grid two">
-        <div class="card pk">
-          <p>Pack Essentiel</p>
-          <div class="price">23 000 F</div>
-          <p>Vidéo motion verticale + visuel en 4:5 et en 9:16, à partir de 4 à 5 photos que vous fournissez en bonne résolution.</p>
+    <div class="group">
+      <h2 class="group-title">Applications que j’ai conçues</h2>
+
+      <section>
+        <span class="tag">Application · Vidéo produit</span>
+        <h2>SetO</h2>
+        <p class="lead">Une phrase, un rendez-vous. L’agenda des télévendeurs et SDR qui évite la double saisie entre appels, CRM et calendrier.</p>
+        <div class="card grid two">
+          <video class="v9" controls preload="none" playsinline poster="media/seto_p.jpg">
+            <source src="media/seto.mp4" type="video/mp4">
+          </video>
+          <div>
+            <p>J’ai conçu l’application, son identité visuelle et sa vidéo de présentation.</p>
+            <ul>
+              <li>Rendez-vous créé à partir d’une phrase en français</li>
+              <li>Google Agenda et Microsoft 365, liens Teams ou Meet</li>
+              <li>Brief d’appel par IA, plusieurs clients, détection de conflits</li>
+              <li>Pensée pour la confidentialité : export et suppression des données</li>
+            </ul>
+            <p class="hint">Vidéo d’une minute, chargée seulement quand vous appuyez sur lecture.</p>
+          </div>
         </div>
-        <div class="card pk">
-          <p>Pack Clé en main</p>
-          <div class="price">28 000 F</div>
-          <p>Même pack, et je m’occupe aussi des photos de vos plats ou de vos articles.</p>
+      </section>
+
+      <section>
+        <span class="tag">Application · Identité visuelle</span>
+        <h2>Ojou</h2>
+        <p class="lead">Capture d’écran, annotation et enregistrement vidéo, directement dans le navigateur.</p>
+        <div class="gal">
+          <div class="win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Capture haute précision</span></div>
+            <img class="z" loading="lazy" src="media/01-capture-photo-sombre.png" alt="Interface Ojou : capture d'écran haute précision en mode sombre">
+          </div>
+          <div class="win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Éditeur &amp; floutage</span></div>
+            <img class="z" loading="lazy" src="media/02-editeur-photo-annotations.png" alt="Éditeur Ojou : flou des données sensibles, flèches et annotations">
+          </div>
+          <div class="win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Enregistrement &amp; bulle caméra</span></div>
+            <img class="z" loading="lazy" src="media/03-studio-video-loom.png" alt="Enregistrement vidéo Ojou avec bulle webcam">
+          </div>
+          <div class="win">
+            <div class="win-bar"><i></i><i></i><i></i><span>Mode clair</span></div>
+            <img class="z" loading="lazy" src="media/06-mode-clair.png" alt="Interface Ojou en mode clair">
+          </div>
         </div>
-      </div>
-      <p class="sm" style="margin-top:12px">Vidéo seule : 20 000 F (Essentiel) ou dès 25 000 F (Clé en main). 1 retouche incluse : texte, prix ou plats. Le prix varie selon le contenu et la durée. Identité visuelle et applications sur mesure : sur devis.</p>
-    </section>
+        <div class="card">
+          <div class="chips">
+            <span>Flou des données sensibles</span>
+            <span>Flèches, texte, surlignage</span>
+            <span>Bulle webcam</span>
+            <span>Découpe vidéo</span>
+            <span>Mode clair et sombre</span>
+            <span>Traitement 100 % local</span>
+          </div>
+          <video controls preload="none" playsinline poster="media/03-studio-video-loom.png" style="margin-top:8px">
+            <source src="media/ojou.mp4" type="video/mp4">
+          </video>
+          <p class="hint">Démo de 25 secondes, chargée seulement au toucher (cliquez sur une capture pour l’agrandir en plein écran).</p>
+        </div>
+      </section>
+    </div>
 
     <footer>
       <h2>Un projet en tête ?</h2>
       <p class="lead" style="margin:0 auto 12px">Écrivez-moi, je réponds avec une proposition adaptée.</p>
-      <a class="btn" href="https://wa.me/33646204995?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
+      <a class="btn" href="https://wa.me/2290195760010?text=Bonjour%20Ola%2C%20j%E2%80%99ai%20vu%20votre%20portfolio%20et%20j%E2%80%99aimerais%20en%20discuter.">Me contacter sur WhatsApp</a>
     </footer>
   </main>
   <div id="lb"></div>
